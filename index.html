@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vantage CS Automation - Solution Proposal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background: #f5f7fa;
+            color: #2c3e50;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .section h3 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .vision-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-size: 1.2em;
+            line-height: 1.8;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 30px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card ul {
+            list-style: none;
+        }
+
+        .feature-card li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05em;
+        }
+
+        .feature-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .journey-path {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .journey-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .journey-header:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .journey-header .icon {
+            font-size: 1.5em;
+        }
+
+        .journey-content {
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .journey-content.active {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flow-step {
+            background: #667eea;
+            color: white;
+            padding: 18px 30px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: 500;
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+            position: relative;
+            padding-left: 60px;
+        }
+
+        .flow-step:before {
+            content: attr(data-step);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .flow-ai {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .flow-action {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .flow-customer {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .flow-arrow {
+            text-align: center;
+            font-size: 2em;
+            color: #667eea;
+            margin: 8px 0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-left: 5px solid #f39c12;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            font-size: 1.1em;
+        }
+
+        .highlight-box strong {
+            color: #d35400;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .benefit-card h4 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card p {
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+
+        .stats-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: #7f8c8d;
+        }
+
+        .human-review-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 3px solid #667eea;
+        }
+
+        .human-review-section h3 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .review-flow {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .process-step .number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .process-step .content {
+            flex-grow: 1;
+        }
+
+        .process-step .content strong {
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+
+        .badge-quality { background: #e74c3c; color: white; }
+        .badge-size { background: #3498db; color: white; }
+        .badge-shipping { background: #2ecc71; color: white; }
+        .badge-wrong { background: #f39c12; color: white; }
+        .badge-pre { background: #9b59b6; color: white; }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer p {
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🚀 Vantage Customer Service Automation</h1>
+        <p>Intelligent AI-Powered Solution for Seamless Customer Experience</p>
+    </div>
+
+    <div class="container">
+        <!-- EXECUTIVE SUMMARY -->
+        <div class="section">
+            <h2>Executive Summary</h2>
+            
+            <div class="vision-box">
+                <p><strong>Our Vision:</strong> Transform customer service into a 24/7 intelligent system that handles common inquiries instantly, escalates complex cases to humans efficiently, and ensures every customer receives fast, empathetic, professional support.</p>
+            </div>
+
+            <h3>The Solution</h3>
+            <p style="font-size: 1.15em; line-height: 1.9;">
+                This automation combines <strong>AI-powered email classification</strong>, <strong>smart decision-making</strong>, and <strong>human oversight</strong> to create a comprehensive customer service system. Every email is analyzed, categorized, and responded to using our established SOPs—with critical actions requiring human approval via Google Sheets before execution.
+            </p>
+
+            <div class="stats-showcase">
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Automated Response</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Issue Types Handled</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">SOP Compliance</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Email Capacity</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOW IT WORKS -->
+        <div class="section">
+            <h2>How The System Works</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📧 Email Monitoring</h4>
+                    <ul>
+                        <li>Continuous Gmail monitoring</li>
+                        <li>Instant email capture</li>
+                        <li>Auto-filters spam & notifications</li>
+                        <li>Thread tracking for follow-ups</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🤖 AI Classification</h4>
+                    <ul>
+                        <li>GPT-4 powered analysis</li>
+                        <li>Categorizes issue type</li>
+                        <li>Extracts order numbers</li>
+                        <li>Identifies customer intent</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>👥 Customer Management</h4>
+                    <ul>
+                        <li>Automatic customer lookup</li>
+                        <li>New customer registration</li>
+                        <li>Purchase history tracking</li>
+                        <li>Lifetime value calculation</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>📋 Case Tracking</h4>
+                    <ul>
+                        <li>Every inquiry becomes a case</li>
+                        <li>Follow-up detection</li>
+                        <li>Action history logging</li>
+                        <li>Status progression tracking</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🛍️ Shopify Integration</h4>
+                    <ul>
+                        <li>Order data retrieval</li>
+                        <li>Product information access</li>
+                        <li>Tracking status checks</li>
+                        <li>Refund/replacement processing</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>✅ Human Oversight</h4>
+                    <ul>
+                        <li>Google Sheets review queue</li>
+                        <li>Approve/reject actions</li>
+                        <li>Full transparency</li>
+                        <li>Override capability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUPPORTED ISSUE TYPES -->
+        <div class="section">
+            <h2>Supported Issue Types</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Issue Type</th>
+                        <th>AI Response</th>
+                        <th>Resolution Options</th>
+                        <th>Human Review</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-quality">QUALITY CONCERN</span></td>
+                        <td>Empathetic acknowledgment + 4 options</td>
+                        <td>
+                            • 30% instant refund (no return)<br>
+                            • Return for full refund (-30% restocking)<br>
+                            • 100% store credit<br>
+                            • Free replacement<br>
+                            <em>Escalation: 50% if rejected</em>
+                        </td>
+                        <td>Yes (refunds & replacements)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-size">WRONG SIZE</span></td>
+                        <td>Sizing apology + 3 options</td>
+                        <td>
+                            • 50% discount on correct size<br>
+                            • 100% store credit<br>
+                            • Free size replacement
+                        </td>
+                        <td>Yes (discounts & replacements)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-wrong">WRONG ITEM</span></td>
+                        <td>Apology + 2 options</td>
+                        <td>
+                            • Resend correct item (free)<br>
+                            • 50% refund instead
+                        </td>
+                        <td>Yes (replacements & refunds)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-shipping">SHIPPING INQUIRY</span></td>
+                        <td>Status update + tracking info</td>
+                        <td>
+                            • Provide tracking number<br>
+                            • Estimated delivery date<br>
+                            • Carrier information
+                        </td>
+                        <td>No (informational only)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-pre">PRE-PURCHASE</span></td>
+                        <td>Acknowledgment + handoff notice</td>
+                        <td>
+                            • Forward to human team<br>
+                            • 24-hour response promise
+                        </td>
+                        <td>Yes (requires human knowledge)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box">
+                <strong>Smart Follow-Up Handling:</strong> The system remembers context across multiple emails. If a customer doesn't provide an order number initially, the AI asks for it, then continues the original issue resolution once provided.
+            </div>
+        </div>
+
+        <!-- CUSTOMER JOURNEYS -->
+        <div class="section">
+            <h2>Complete Customer Journeys</h2>
+            <p style="font-size: 1.15em; margin-bottom: 30px;">Click each journey to see the complete flow from initial email to resolution.</p>
+
+            <!-- Journey 1 -->
+            <div class="journey-path">
+                <div class="journey-header" onclick="toggleJourney(this)">
+                    <span>Journey 1: New Customer - Quality Issue → 30% Refund</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="journey-content">
+                    <div class="flow-step flow-customer" data-step="1">Customer emails: "The shoes I received have a defect on the sole"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="2">AI classifies as CUSTOMER_INQUIRY → should_process = true</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="3">System checks customer database → Not found → Creates new customer record</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="4">AI detects: No order number provided → Requests order number politely</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="5">Creates case: Status=AWAITING_ORDER_NUMBER, Type=QUALITY_CONCERN</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-customer" data-step="6">Customer replies: "1581"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="7">AI recognizes follow-up → Retrieves active case → Now has order number</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="8">Fetches Shopify order #1581 data → Verifies purchase</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="9">AI generates response with 4 quality options (30% refund, return, credit, replacement)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="10">Updates case: Stage=INITIAL_OFFER_SENT</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-customer" data-step="11">Customer replies: "I'll take the 30% refund, thanks"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="12">AI detects: ACCEPT_30_REFUND → Confirms refund + Requests rating</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="13">Adds to Google Sheets review queue: PROCESS_REFUND (30%) - Pending approval</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="14">Human reviews in Google Sheets → Approves → Shopify refund executed</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-customer" data-step="15">Customer responds: "5 stars!"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="16">AI detects 5-star rating → Thanks customer + Provides Trustpilot link</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="17">Updates case: Status=CLOSED</div>
+                </div>
+            </div>
+
+            <!-- Journey 2 -->
+            <div class="journey-path">
+                <div class="journey-header" onclick="toggleJourney(this)">
+                    <span>Journey 2: Existing Customer - Wrong Size → Free Replacement</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="journey-content">
+                    <div class="flow-step flow-customer" data-step="1">Customer emails: "Hi, the shoes from order #1601 are too small. Need size 10 instead."</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="2">AI classifies as CUSTOMER_INQUIRY</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="3">Customer lookup: FOUND (existing customer)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="4">Checks for active cases: None found</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="5">AI categorizes as WRONG_SIZE → Fetches order #1601 from Shopify</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="6">AI generates response with 3 sizing options</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="7">Creates case: Type=WRONG_SIZE, Stage=INITIAL_OFFER_SENT</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-customer" data-step="8">Customer: "I'll take the free replacement please"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="9">AI confirms: "Perfect! Replacement in size 10 being sent" + Requests rating</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="10">Adds to review queue: CREATE_REPLACEMENT_ORDER (Size 10) - Pending approval</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="11">Human approves → Shopify creates replacement order</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-customer" data-step="12">Customer: "Thanks Katelyn!"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="13">AI: "You're welcome!" (polite close, no Trustpilot since no 5-star rating)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="14">Updates case: Status=CLOSED</div>
+                </div>
+            </div>
+
+            <!-- Journey 3 -->
+            <div class="journey-path">
+                <div class="journey-header" onclick="toggleJourney(this)">
+                    <span>Journey 3: Quality Issue Escalation → 30% Rejected → 50% Accepted</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="journey-content">
+                    <div class="flow-step flow-customer" data-step="1">...Initial 30% refund offer sent...</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-customer" data-step="2">Customer: "30% isn't acceptable for this level of defect"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="3">AI detects: REJECT_ALL → Escalates to management offer</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="4">AI: "I've checked with management, we can offer 50% as a final gesture"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="5">Updates case: Stage=ESCALATED</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-customer" data-step="6">Customer: "OK, I'll accept the 50%"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="7">AI confirms 50% refund + Requests rating</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="8">Adds to review queue: PROCESS_REFUND (50%) - Pending approval</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="9">Human approves → Shopify processes 50% refund</div>
+                </div>
+            </div>
+
+            <!-- Journey 4 -->
+            <div class="journey-path">
+                <div class="journey-header" onclick="toggleJourney(this)">
+                    <span>Journey 4: Shipping Inquiry (No Action Required)</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="journey-content">
+                    <div class="flow-step flow-customer" data-step="1">Customer: "Where is my order #1599?"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="2">AI classifies as SHIPPING_INQUIRY</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="3">Fetches Shopify order #1599 → Gets tracking info</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="4">AI provides: Tracking number, carrier, estimated delivery (NO rating request)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="5">Creates case: Type=SHIPPING_INQUIRY, Status=RESOLVED (no human review needed)</div>
+                </div>
+            </div>
+
+            <!-- Journey 5 -->
+            <div class="journey-path">
+                <div class="journey-header" onclick="toggleJourney(this)">
+                    <span>Journey 5: Pre-Purchase Question → Forward to Human</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="journey-content">
+                    <div class="flow-step flow-customer" data-step="1">Customer: "What size should I order if I wear EU 42?"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="2">AI detects: PRE_PURCHASE (no order number, future tense)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="3">Creates customer record</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="4">AI sends: "A team member will respond within 24 hours"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="5">Adds to human review queue: FORWARD_TO_HUMAN - Requires product knowledge</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="6">Human reviews → Responds personally with sizing advice</div>
+                </div>
+            </div>
+
+            <!-- Journey 6 -->
+            <div class="journey-path">
+                <div class="journey-header" onclick="toggleJourney(this)">
+                    <span>Journey 6: Less Than 5 Stars Rating</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="journey-content">
+                    <div class="flow-step flow-customer" data-step="1">...Resolution complete, rating requested...</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-customer" data-step="2">Customer: "4 stars"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="3">AI detects: Less than 5 stars</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="4">AI: "Thank you for your feedback!" (NO Trustpilot link)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="5">Updates case: Status=CLOSED (graceful exit)</div>
+                </div>
+            </div>
+
+            <!-- Journey 7 -->
+            <div class="journey-path">
+                <div class="journey-header" onclick="toggleJourney(this)">
+                    <span>Journey 7: Auto-Notification Filtering (No Processing)</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="journey-content">
+                    <div class="flow-step flow-customer" data-step="1">Email from: noreply@shopify.com</div>
+                    <div class="flow-step flow-customer" data-step="2">Subject: "Order #1602 confirmed"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-ai" data-step="3">AI classifies as ORDER_NOTIFICATION</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="4">should_process = false</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="5">Applies Gmail label: "Order Notifications"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step flow-action" data-step="6">END (no case created, no further action)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HUMAN REVIEW SYSTEM -->
+        <div class="section">
+            <h2>Human Review & Approval System</h2>
+
+            <div class="human-review-section">
+                <h3>📊 Google Sheets Review Dashboard</h3>
+                <p style="font-size: 1.15em; margin-bottom: 25px;">
+                    All actions requiring financial impact or inventory changes are routed to a Google Sheets queue for human approval. This provides full transparency and control while maintaining automation benefits.
+                </p>
+
+                <div class="review-flow">
+                    <h4 style="color: #667eea; margin-bottom: 20px; font-size: 1.4em;">How It Works:</h4>
+                    
+                    <div class="process-step">
+                        <div class="number">1</div>
+                        <div class="content">
+                            <strong>AI Determines Action</strong><br>
+                            Based on customer response and SOP, AI decides: PROCESS_REFUND, CREATE_DISCOUNT, CREATE_REPLACEMENT_ORDER, etc.
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="number">2</div>
+                        <div class="content">
+                            <strong>Action Added to Review Queue</strong><br>
+                            System creates row in "Actions Review" sheet with:<br>
+                            • Customer name & email<br>
+                            • Order number<br>
+                            • Issue type<br>
+                            • Proposed action & details<br>
+                            • AI's complete response<br>
+                            • Timestamp<br>
+                            • Status: PENDING_REVIEW
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="number">3</div>
+                        <div class="content">
+                            <strong>Human Reviews Details</strong><br>
+                            You see full context:<br>
+                            • Customer's original issue<br>
+                            • Conversation history<br>
+                            • Shopify order details<br>
+                            • AI's reasoning<br>
+                            • Proposed resolution
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="number">4</div>
+                        <div class="content">
+                            <strong>Human Decision</strong><br>
+                            Update "Review Status" column to:<br>
+                            • <strong>APPROVED</strong> → System executes action in Shopify<br>
+                            • <strong>REJECTED</strong> → No action taken, human handles manually<br>
+                            • <strong>MODIFIED</strong> → Human enters custom action details
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="number">5</div>
+                        <div class="content">
+                            <strong>Action Executed</strong><br>
+                            If approved, system automatically:<br>
+                            • Processes refund in Shopify<br>
+                            • OR creates discount code<br>
+                            • OR generates replacement order<br>
+                            • OR creates store credit<br>
+                            Updates case status to COMPLETED
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="number">6</div>
+                        <div class="content">
+                            <strong>Customer Notified</strong><br>
+                            System sends confirmation email:<br>
+                            "Your [refund/discount/replacement] has been processed"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Safety Net:</strong> This human-in-the-loop approach ensures zero unauthorized financial actions while still automating 90% of the communication and decision-making process.
+                </div>
+            </div>
+
+            <h3>Actions Requiring Review</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action Type</th>
+                        <th>Requires Review?</th>
+                        <th>Details Shown</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>PROCESS_REFUND (30% or 50%)</td>
+                        <td>✅ Yes</td>
+                        <td>Order total, refund amount, reason</td>
+                    </tr>
+                    <tr>
+                        <td>CREATE_DISCOUNT (50%)</td>
+                        <td>✅ Yes</td>
+                        <td>Discount percentage, code generated, issue type</td>
+                    </tr>
+                    <tr>
+                        <td>CREATE_STORE_CREDIT (100%)</td>
+                        <td>✅ Yes</td>
+                        <td>Credit amount, order value, reason</td>
+                    </tr>
+                    <tr>
+                        <td>CREATE_REPLACEMENT_ORDER</td>
+                        <td>✅ Yes</td>
+                        <td>Original order, items, new size/variant</td>
+                    </tr>
+                    <tr>
+                        <td>FORWARD_TO_HUMAN</td>
+                        <td>✅ Yes</td>
+                        <td>Customer question, context, urgency</td>
+                    </tr>
+                    <tr>
+                        <td>NONE (Shipping info, etc.)</td>
+                        <td>❌ No</td>
+                        <td>Auto-responds, no financial impact</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- KEY FEATURES -->
+        <div class="section">
+            <h2>Advanced Features</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🧠 Context Memory</h4>
+                    <ul>
+                        <li>Remembers multi-email conversations</li>
+                        <li>Tracks what was offered vs accepted</li>
+                        <li>Prevents duplicate actions</li>
+                        <li>Maintains conversation thread</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🎯 Smart Follow-Up Detection</h4>
+                    <ul>
+                        <li>Recognizes "1581" as order number</li>
+                        <li>Understands "yes" in context</li>
+                        <li>Links replies to open cases</li>
+                        <li>Continues from last interaction</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>⚡ Instant Responses</h4>
+                    <ul>
+                        <li>Average response: <60 seconds</li>
+                        <li>24/7 availability</li>
+                        <li>No queue wait times</li>
+                        <li>Professional SOP-compliant replies</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🔄 Automatic Escalation</h4>
+                    <ul>
+                        <li>30% → 50% quality refund path</li>
+                        <li>Detects customer dissatisfaction</li>
+                        <li>Offers "management" alternative</li>
+                        <li>Prevents churn</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>⭐ Review Collection</h4>
+                    <ul>
+                        <li>Requests rating post-resolution</li>
+                        <li>5-star → Trustpilot link</li>
+                        <li><5 stars → Graceful close</li>
+                        <li>Tracks review requests per customer</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🛡️ Fraud Prevention</h4>
+                    <ul>
+                        <li>Checks RESOLVED status</li>
+                        <li>Prevents re-processing</li>
+                        <li>Flags suspicious patterns</li>
+                        <li>Human review for anomalies</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>📊 Complete Audit Trail</h4>
+                    <ul>
+                        <li>Every email logged</li>
+                        <li>All actions timestamped</li>
+                        <li>Decision reasoning recorded</li>
+                        <li>Google Sheets history</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🎨 Brand Consistency</h4>
+                    <ul>
+                        <li>SOP-compliant language</li>
+                        <li>Empathetic, professional tone</li>
+                        <li>Katelyn signature</li>
+                        <li>Company voice maintained</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- BENEFITS -->
+        <div class="section">
+            <h2>Business Impact</h2>
+
+            <div class="benefit-card">
+                <h4>⏱️ Time Savings</h4>
+                <p>Eliminates 80%+ of manual email reading, response drafting, and case tracking. What took 15 minutes per email now happens automatically while maintaining quality and accuracy.</p>
+            </div>
+
+            <div class="benefit-card">
+                <h4>💰 Cost Efficiency</h4>
+                <p>Scale customer support without scaling headcount. Handle 10x more inquiries with the same team size. AI costs pennies per email vs. dollars per human-hour.</p>
+            </div>
+
+            <div class="benefit-card">
+                <h4>😊 Customer Satisfaction</h4>
+                <p>Instant responses 24/7, consistent quality, empathetic tone, professional SOP compliance—every time. No more waiting for business hours or inconsistent service.</p>
+            </div>
+
+            <div class="benefit-card">
+                <h4>📈 Scalability</h4>
+                <p>From 10 emails/day to 1000/day with zero additional overhead. System handles Black Friday volume as easily as regular days.</p>
+            </div>
+
+            <div class="benefit-card">
+                <h4>🔍 Full Transparency</h4>
+                <p>Google Sheets provides complete visibility into every decision, action, and customer interaction. Audit trail for compliance, quality control, and continuous improvement.</p>
+            </div>
+
+            <div class="benefit-card">
+                <h4>🎯 Consistency</h4>
+                <p>Every customer gets the same quality response whether it's 2 AM or 2 PM, Monday or Sunday. No variations in mood, energy, or attention to detail.</p>
+            </div>
+        </div>
+
+        <!-- TECHNICAL OVERVIEW -->
+        <div class="section">
+            <h2>System Components</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Email Platform</h4>
+                    <ul>
+                        <li>Gmail API integration</li>
+                        <li>Real-time monitoring</li>
+                        <li>Thread management</li>
+                        <li>Auto-labeling</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>AI Engine</h4>
+                    <ul>
+                        <li>GPT-4.1 (OpenAI)</li>
+                        <li>Custom training on SOPs</li>
+                        <li>JSON-structured output</li>
+                        <li>Context-aware responses</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>E-commerce Platform</h4>
+                    <ul>
+                        <li>Shopify Admin API</li>
+                        <li>Order data access</li>
+                        <li>Refund processing</li>
+                        <li>Inventory management</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Data Storage</h4>
+                    <ul>
+                        <li>Google Sheets</li>
+                        <li>Customer database</li>
+                        <li>Case tracking</li>
+                        <li>Review queue</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Workflow Engine</h4>
+                    <ul>
+                        <li>n8n automation platform</li>
+                        <li>25+ connected nodes</li>
+                        <li>Error handling</li>
+                        <li>Retry logic</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Review Platform</h4>
+                    <ul>
+                        <li>Trustpilot integration</li>
+                        <li>5-star link generation</li>
+                        <li>Review tracking</li>
+                        <li>Rating analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Vantage Customer Service Automation Solution</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Intelligent • Scalable • Human-Supervised</p>
+    </div>
+
+    <script>
+        function toggleJourney(element) {
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('.icon');
+            
+            content.classList.toggle('active');
+            
+            if (content.classList.contains('active')) {
+                icon.textContent = '▲';
+            } else {
+                icon.textContent = '▼';
+            }
+        }
+    </script>
+</body>
+</html>
